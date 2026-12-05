@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body{font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;width:280px;margin:0;padding:14px;color:#14201b}
+  h1{font-size:16px;margin:0 0 10px;color:#105e48}
+  label{display:block;margin:8px 0 3px;font-weight:600;font-size:12.5px}
+  select,input{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #c9d3ce;border-radius:8px;font:inherit}
+  .row{display:flex;gap:8px}.row>div{flex:1}
+  button{margin-top:12px;width:100%;padding:8px;border:0;border-radius:10px;background:#105e48;color:#fff;font-weight:700;cursor:pointer}
+  .note{color:#55625c;font-size:12px;margin-top:8px}
+  a{color:#105e48;font-weight:600}
+</style>
+</head>
+<body>
+  <h1 id="t_title"></h1>
+  <label id="t_g" for="g"></label>
+  <select id="g"><option value="men" id="t_men"></option><option value="women" id="t_women"></option></select>
+  <div class="row">
+    <div><label id="t_shoe" for="shoe"></label><input id="shoe" inputmode="decimal" placeholder="44"></div>
+    <div><label id="t_cloth" for="cloth"></label><input id="cloth" placeholder="M"></div>
+  </div>
+  <label id="t_lang" for="lang"></label>
+  <select id="lang">
+    <option value="nb">Norsk</option><option value="uk">Українська</option><option value="en">English</option>
+    <option value="ru">Русский</option><option value="pl">Polski</option><option value="ar">العربية</option>
+  </select>
+  <button id="save"></button>
+  <div class="note" id="status"></div>
+  <div class="note" id="t_shops"></div>
+  <div class="note"><a id="t_open" href="https://norwaydeals.no/?utm_source=chrome_ext&utm_medium=popup" target="_blank"></a></div>
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

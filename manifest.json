@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "short_name": "Norway Deals",
+  "description": "__MSG_desc__",
+  "version": "0.3.1",
+  "default_locale": "nb",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://norwaydeals.no/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.xxl.no/*",
+        "https://www.fjellsport.no/*",
+        "https://www.outnorth.com/no/*",
+        "https://www.sport1.no/*",
+        "https://sportoutlet.no/*",
+        "https://www.sportoutlet.no/*",
+        "https://www.loepeshop.no/*",
+        "https://bull-ski-kajakk.no/*",
+        "https://www.boozt.com/no/*"
+      ],
+      "js": [
+        "i18n.js",
+        "match.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://norwaydeals.no/*"
+      ],
+      "js": [
+        "sync.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
