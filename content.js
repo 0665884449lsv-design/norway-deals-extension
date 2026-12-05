@@ -96,7 +96,8 @@
   // і показує «Зберегти – Джин стежитиме». Адресу беремо без ?параметрів, щоб не нести мітки магазину
   function watchUrl() {
     return SITE + "?q=" + encodeURIComponent(location.origin + location.pathname) +
-      "&utm_source=chrome_ext&utm_medium=watch&utm_campaign=" + encodeURIComponent(host);
+      // watch=1: сайт одразу тисне «Зберегти – Джин стежитиме» (поки сайт його не знає, просто ігнорує)
+      "&watch=1&utm_source=chrome_ext&utm_medium=watch&utm_campaign=" + encodeURIComponent(host);
   }
 
   // Коли дешевшого немає: маленька кнопка «Стежити за ціною» (сайт сам надішле лист / push, коли подешевшає)
