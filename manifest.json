@@ -3,7 +3,7 @@
   "name": "__MSG_name__",
   "short_name": "Norway Deals",
   "description": "__MSG_desc__",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "default_locale": "nb",
   "icons": {
     "16": "icons/icon16.png",

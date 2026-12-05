@@ -176,7 +176,8 @@
         type: "nd_search", q, g: genderOf(p, prof), lang,
         smin: prof && prof.smin, smax: prof && prof.smax, cloth: prof && (prof.cloth || [])[0]
       });
-      if (!res || !res.ok) return;
+      // Norway Deals не відповів — порівняння немає, але «Стежити» показуємо все одно
+      if (!res || !res.ok) { let off = false; try { off = !!sessionStorage.getItem("nd_pill_off"); } catch (e) {} if (!off) watchPill(lang, q); return; }
       const here = norm(HERE);
       const offers = [];
       for (const it of res.items) {
