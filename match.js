@@ -22,7 +22,7 @@ var ND_M = (function () {
     const b = norm(p.brand);
     // сезон «25/26» у назві XXL — не номер моделі; колір у дужках або після « - » відкидаємо
     let name = String(p.name).split(/\s[-–|]\s/)[0].split(",")[0].split("(")[0].replace(/\b\d{2}\/\d{2}\b/g, " ");
-    let toks = norm(name).split(" ").filter(t => t && t.length > 1 || /\d/.test(t)).filter(t => !NOISE.has(t));
+    let toks = norm(name).split(" ").filter(t => t && (t.length > 1 || /\d/.test(t) || !"mwu".includes(t))).filter(t => !NOISE.has(t));
     toks = toks.filter(t => !b.split(" ").includes(t));
     // колір із даних сторінки (JSON-LD color), якщо магазин його дає
     if (p.color) { const cw = norm(p.color).split(" "); toks = toks.filter(t => !cw.includes(t)); }
@@ -60,12 +60,15 @@ var ND_M = (function () {
     if (b && !norm(item.brand + " " + item.title).includes(b)) return false;
     const words = t.split(" ");
     // номер моделі має збігатися точно (Kayano 32 ≠ Kayano 20), решта слів просто мають бути в назві
-    if (!toks.every(k => /\d/.test(k) ? words.includes(k) : t.includes(k))) return false;
+    // номер моделі й короткі слова (X, GT, SS) — лише цілим словом: «Mach X 2» ≠ «Mach 2»
+    if (!toks.every(k => /\d/.test(k) || k.length <= 2 ? words.includes(k) : t.includes(k))) return false;
     // зайві слова моделі в назві картки: «Quest Mono», «Clifton 10 Wide» — це вже інша річ.
     // Коротка назва (1-2 слова) зайвих слів не терпить, довша терпить одне
     const mine = allTokens(p).join(" ");
     const extra = allTokens({ brand: item.brand || p.brand, name: item.title }).filter(k => !mine.includes(k));
-    return extra.length <= (toks.length >= 3 ? 1 : 0);
+    // слова типу речі (top, jacket, vest) не рахуються як назва моделі: «Road SS Top» — це 2 слова моделі
+    const named = toks.filter(k => !CAT_WORDS.has(k)).length;
+    return extra.length <= (named >= 3 ? 1 : 0);
   }
 
   // тип речі: щоб «Oppdal Insulated Shell Jacket» не збігся з «Oppdal Insulated Shell Pants»
@@ -75,6 +78,7 @@ var ND_M = (function () {
     top: "genser sweater hoodie fleece shirt skjorte tee top ls ss halfzip zip",
     shoe: "sko shoe shoes boot boots støvel støvler sneakers løpesko"
   };
+  const CAT_WORDS = new Set(Object.values(CATS).join(" ").split(" ").map(norm));
   const GROUP_CAT = { jackets: "jacket", pants: "pants", tops: "top", sneakers: "shoe", shoes: "shoe", boots: "shoe" };
   function catOf(text) {
     const w = norm(text).split(" ");

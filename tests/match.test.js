@@ -83,4 +83,15 @@ t("кольори Fjellsport у кінці назви не стають слов
   assert.deepStrictEqual(M.modelTokens({ brand: "Gridarmor", name: "Gridarmor Men's Snøkrystall Solid Half Zip Ullgenser Black Beauty" }).slice(0, 2), ["snøkrystall", "solid"]);
   assert.deepStrictEqual(M.modelTokens({ brand: "X", name: "X Fancy Model Lagoon Haze", color: "Lagoon Haze" }), ["fancy", "model"]);
 });
+t("знайдено в прогоні 05.12: Road SS Top ≠ Road Fade SS Top, Mach X 2 ≠ Mach 2", () => {
+  const top = { brand: "Asics", name: "Asics Road Ss Top Cream", price: 550, color: "Cream" };
+  assert.ok(!M.sameModel({ title: "Asics Road Fade Ss Top, treningstrøye, herre", brand: "Asics" }, top, M.modelTokens(top)));
+  const mx = { brand: "Hoka", name: "HOKA M MACH X 2", price: 2799 };
+  assert.deepStrictEqual(M.modelTokens(mx), ["mach", "x", "2"]);
+  assert.ok(!M.sameModel({ title: "Hoka Mach 2 Herre (GRAPEFRUIT / ELECTRIC CORAL)", brand: "Hoka" }, mx, M.modelTokens(mx)));
+  const sk = { brand: "Hoka", name: "HOKA M Skyward X", price: 3299 };
+  assert.ok(M.sameModel({ title: "Hoka Skyward X Herre (LUNA MOTH / BLACK)", brand: "Hoka" }, sk, M.modelTokens(sk)));
+  const rx = { brand: "Hoka", name: "HOKA U ROCKET X 3", price: 3399 };
+  assert.ok(M.sameModel({ title: "Hoka Rocket X 3 (BLACK / GOLD)", brand: "Hoka" }, rx, M.modelTokens(rx)));
+});
 console.log(n + " тестів пройшло");
