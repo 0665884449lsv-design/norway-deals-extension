@@ -133,7 +133,7 @@
         .c{position:relative;font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff;color:#14201b;border-radius:14px;
            box-shadow:0 6px 24px rgba(0,0,0,.18);padding:12px 14px;width:270px;border:2px solid #105e48;direction:${rtl ? "rtl" : "ltr"}}
         .h{font-weight:700;color:#105e48;margin-bottom:4px;padding-${rtl ? "left" : "right"}:20px}
-        .p{font-size:20px;font-weight:800}.s{color:#105e48;font-weight:600}
+        .p{font-size:20px;font-weight:800}
         .m{color:#55625c;font-size:12.5px;margin:2px 0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         a{display:block;text-align:center;background:#105e48;color:#fff;text-decoration:none;border-radius:10px;padding:8px;font-weight:700}
         a:hover{background:#0c4a39}
@@ -144,7 +144,7 @@
       <div class="c">
         <button title="${ndT(lang, "close")}">×</button>
         <div class="h">${ndT(lang, sized ? "head" : "headAny")}</div>
-        <div><span class="p">${best.price} kr</span> · ${esc(best.store)} · <span class="s">${ndT(lang, "save", Math.round(p.price - best.price))}</span></div>
+        <div>${ndT(lang, "from")} <span class="p">${best.price} kr</span> · ${esc(best.store)}</div>
         <div class="m">${esc(best.title)}</div>
         <a href="${url}" target="_blank" rel="noopener">${ndT(lang, "go")}</a>
         <a class="w" href="${watchUrl()}" target="_blank" rel="noopener">♡ ${ndT(lang, "watch")}</a>
